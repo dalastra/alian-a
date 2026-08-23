@@ -37,14 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateStoreStatus();
   setInterval(updateStoreStatus, 60000);
 
-  const form = document.getElementById('contact-form');
-  const success = document.getElementById('form-success');
-  const validators = {
-    name: value => value.trim().length >= 3 ? '' : 'Informe seu nome.',
-    email: value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : 'Informe um e-mail válido.',
-    phone: value => value.replace(/\D/g, '').length >= 10 ? '' : 'Informe um telefone válido.',
-    message: value => value.trim().length >= 10 ? '' : 'Escreva uma mensagem com pelo menos 10 caracteres.'
-  };
   function showError(field, error) { const input = form.elements[field]; document.getElementById(`${field}-error`).textContent = error; input.classList.toggle('invalid', Boolean(error)); return !error; }
   Object.keys(validators).forEach(field => form.elements[field].addEventListener('input', () => showError(field, validators[field](form.elements[field].value))));
   form.addEventListener('submit', event => {
